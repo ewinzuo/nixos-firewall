@@ -10,9 +10,9 @@ LAN web (TCP 80/443, UDP 443) → warp netns → CloudflareWARP (MASQUE) ┐
 LAN everything else           ───────────────────────────────────────┘
 ```
 
-WARP's own MASQUE connection runs over Mullvad, so web traffic is double-tunneled:
+WARP's own MASQUE connection runs over Mullvad, so web traffic is double-tunneled. Sites see the same Cloudflare egress network that carries WARP and iCloud Private Relay, an identity they already trust:
 
-- **Web destinations** see a Cloudflare/WARP IP
+- **Web destinations** see Cloudflare
 - **Cloudflare** sees a Mullvad exit IP (not your real IP)
 - **Non-web destinations** see a Mullvad exit IP
 - **Your ISP** sees only WireGuard to Mullvad
